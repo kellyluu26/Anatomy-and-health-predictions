@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anatomy Explorer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">✦ Anatomy Explorer</div>
+  <nav>
+    <button data-page="home" class="nav active">Home</button>
+    <button data-page="explore" class="nav">Explore</button>
+    <button data-page="conditions" class="nav">Conditions</button>
+  </nav>
+</header>
+
+<main>
+<section id="homePage" class="page active hero">
+  <div>
+    <p class="eyebrow">INTERACTIVE HUMAN ANATOMY</p>
+    <h1>Explore the body layer by layer.</h1>
+    <p class="lead">Move from bones to muscles to major internal organs. Click structures to learn what they do and which health conditions may affect them.</p>
+    <button class="primary" data-go="explore">Start exploring</button>
+  </div>
+  <div class="hero-card">
+    <div class="scanner"></div>
+    <svg viewBox="0 0 300 620" aria-label="Stylized human body">
+      <circle cx="150" cy="60" r="42"/>
+      <path d="M115 110 Q150 95 185 110 L205 240 Q210 300 180 360 L178 530 Q175 585 150 585 Q125 585 122 530 L120 360 Q90 300 95 240Z"/>
+      <path d="M110 145 L55 330M190 145 L245 330M128 525 L105 605M172 525 L195 605"/>
+    </svg>
+  </div>
+</section>
+
+<section id="explorePage" class="page">
+  <div class="explore-grid">
+    <aside class="panel">
+      <p class="eyebrow">BODY LAYERS</p>
+      <h2>Choose a view</h2>
+      <button class="layer active" data-layer="skeleton">🦴 Skeleton</button>
+      <button class="layer" data-layer="muscles">💪 Muscles</button>
+      <button class="layer" data-layer="organs">🫀 Organs</button>
+    </aside>
+
+    <section class="panel stage">
+      <h2 id="layerTitle">Skeletal System</h2>
+      <svg id="diagram" viewBox="0 0 520 760">
+        <g id="skeletonLayer" class="body-layer active-layer">
+          <circle cx="260" cy="80" r="48" class="bone hotspot" data-key="skull"/>
+          <path d="M260 128 L260 405" class="bone hotspot" data-key="spine"/>
+          <path d="M215 170 Q260 145 305 170 L320 285 Q260 330 200 285Z" class="bone hotspot" data-key="ribcage"/>
+          <path d="M205 305 Q260 340 315 305 L305 380 Q260 415 215 380Z" class="bone hotspot" data-key="pelvis"/>
+          <path d="M218 165 L145 340M302 165 L375 340" class="bone hotspot" data-key="arm-bones"/>
+          <path d="M230 385 L205 690M290 385 L315 690" class="bone hotspot" data-key="leg-bones"/>
+        </g>
+        <g id="musclesLayer" class="body-layer">
+          <ellipse cx="260" cy="82" rx="45" ry="50" class="muscle hotspot" data-key="facial-muscles"/>
+          <path d="M210 145 Q260 120 310 145 L325 285 Q260 325 195 285Z" class="muscle hotspot" data-key="chest-muscles"/>
+          <path d="M210 295 Q260 325 310 295 L300 405 Q260 430 220 405Z" class="muscle hotspot" data-key="abdominals"/>
+          <path d="M200 155 Q165 210 150 340M320 155 Q355 210 370 340" class="muscle-line hotspot" data-key="arm-muscles"/>
+          <path d="M225 405 Q205 520 205 690M295 405 Q315 520 315 690" class="muscle-line hotspot" data-key="leg-muscles"/>
+        </g>
+        <g id="organsLayer" class="body-layer">
+          <ellipse cx="225" cy="220" rx="38" ry="62" class="lung hotspot" data-key="lungs"/>
+          <ellipse cx="295" cy="220" rx="38" ry="62" class="lung hotspot" data-key="lungs"/>
+          <path d="M260 250 C230 265 232 315 260 335 C288 315 290 265 260 250Z" class="heart hotspot" data-key="heart"/>
+          <path d="M205 335 Q255 305 320 340 L300 390 Q245 410 205 380Z" class="liver hotspot" data-key="liver"/>
+          <ellipse cx="225" cy="455" rx="24" ry="42" class="kidney hotspot" data-key="kidneys"/>
+          <ellipse cx="295" cy="455" rx="24" ry="42" class="kidney hotspot" data-key="kidneys"/>
+          <path d="M220 515 Q260 490 300 515 Q325 570 260 620 Q195 570 220 515Z" class="intestine hotspot" data-key="intestines"/>
+        </g>
+      </svg>
+    </section>
+
+    <aside class="panel info">
+      <p class="eyebrow">STRUCTURE DETAILS</p>
+      <div id="infoBox">
+        <h3>Select a structure</h3>
+        <p>Click any highlighted body part to learn more.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="conditionsPage" class="page conditions-page">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">HEALTH TOPICS</p>
+      <h2>Conditions by body system</h2>
+    </div>
+    <input id="search" type="search" placeholder="Search a condition or organ">
+  </div>
+  <div class="filters">
+    <button class="filter active" data-filter="all">All</button>
+    <button class="filter" data-filter="skeletal">Skeletal</button>
+    <button class="filter" data-filter="muscular">Muscular</button>
+    <button class="filter" data-filter="organ">Organs</button>
+  </div>
+  <div id="conditionGrid" class="condition-grid"></div>
+</section>
+</main>
+
+<footer>Educational use only — not a substitute for professional medical advice.</footer>
+<script src="script.js"></script>
+</body>
+</html>
